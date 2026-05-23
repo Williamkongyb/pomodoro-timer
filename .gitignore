@@ -1,0 +1,6 @@
+node_modules/
+dist/
+build-output/
+out/
+*.exe
+.DS_Store

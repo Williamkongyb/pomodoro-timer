@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="window-controls">
+    <button id="minimize-btn" class="win-btn" title="最小化">─</button>
+    <button id="close-btn" class="win-btn" title="关闭">✕</button>
+  </div>
+
+  <div class="container">
+    <div class="mode-tabs">
+      <button class="mode-btn active" data-mode="pomodoro">专注</button>
+      <button class="mode-btn" data-mode="shortBreak">短休息</button>
+      <button class="mode-btn" data-mode="longBreak">长休息</button>
+    </div>
+
+    <div class="timer-circle">
+      <svg viewBox="0 0 220 220" class="progress-ring">
+        <circle cx="110" cy="110" r="100" class="progress-bg"/>
+        <circle cx="110" cy="110" r="100" class="progress-bar" id="progress-ring"/>
+      </svg>
+      <div class="timer-content">
+        <div class="time-display" id="time-display">25:00</div>
+        <div class="phase-label" id="phase-label">准备开始</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="start-btn" class="ctrl-btn primary">开始</button>
+      <button id="reset-btn" class="ctrl-btn secondary">重置</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat-item">
+        <span class="stat-value" id="completed-count">0</span>
+        <span class="stat-label">已完成</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="current-streak">0</span>
+        <span class="stat-label">连续专注</span>
+      </div>
+    </div>
+
+    <div class="settings-toggle" id="settings-toggle">⚙ 设置</div>
+  </div>
+
+  <div class="settings-panel" id="settings-panel">
+    <div class="settings-header">
+      <h3>设置</h3>
+      <button id="settings-close" class="win-btn small">✕</button>
+    </div>
+    <div class="settings-body">
+      <div class="setting-row">
+        <label>专注时间（分）</label>
+        <input type="number" id="pomodoro-time" value="25" min="1" max="120">
+      </div>
+      <div class="setting-row">
+        <label>短休息（分）</label>
+        <input type="number" id="short-break-time" value="5" min="1" max="30">
+      </div>
+      <div class="setting-row">
+        <label>长休息（分）</label>
+        <input type="number" id="long-break-time" value="15" min="1" max="60">
+      </div>
+      <div class="setting-row">
+        <label>长休息间隔（轮次）</label>
+        <input type="number" id="long-break-interval" value="4" min="1" max="10">
+      </div>
+      <div class="setting-row checkbox-row">
+        <label>自动开始下一阶段</label>
+        <input type="checkbox" id="auto-start" checked>
+      </div>
+      <button id="save-settings" class="ctrl-btn primary small">保存</button>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
